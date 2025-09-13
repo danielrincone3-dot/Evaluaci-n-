@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Comodidad a tu Alcance</title>
+    <style>
+        :root {
+            --color-principal: #A66363; /* Púrpura */
+            --color-secundario: #42a5f5; /* Azul claro */
+            --color-terciario: #e0e0e0; /* Gris claro */
+            --fuente-principal: 'Arial', sans-serif;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+
+        .header {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .header .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .header .nav a:hover {
+            color: var(--color-secundario);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1500x800.png?text=Tela+de+algodon') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        .hero .cta-button {
+            background-color: var(--color-secundario);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .hero .cta-button:hover {
+            background-color: #0d47a1;
+            transform: scale(1.05);
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--color-principal);
+        }
+
+        .section-light {
+            background-color: white;
+        }
+
+        .section-dark {
+            background-color: var(--color-terciario);
+        }
+
+        /* Historia de la Empresa */
+        .historia-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .historia-table .historia-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .historia-table .historia-text {
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        /* Productos */
+        .productos-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .producto-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .producto-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .producto-card .producto-descripcion {
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+
+        .producto-card .whatsapp-button {
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .producto-card .whatsapp-button:hover {
+            background-color: #128c7e;
+        }
+
+        /* Galería */
+        .galeria-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .galeria-table img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .galeria-table img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Formulario de Contacto */
+        .formulario-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .formulario-container label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .formulario-container input,
+        .formulario-container textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .formulario-container button {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .formulario-container button:hover {
+            background-color: #4a148c;
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .header .nav {
+                margin-top: 1rem;
+            }
+
+            .header .nav a {
+                margin: 0 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .historia-table,
+            .productos-table,
+            .galeria-table {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="inicio">
+        <div class="logo">Tu Comodidad a tu Alcance</div>
+        <nav class="nav">
+           <a href="index.html">Inicio</a>
+            <a href="empresa.html">Empresa</a>
+            <a href="producto.html">Productos</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        
+
+        <section id="servicios" class="section section-dark">
+            <h2>Galeria</h2>
+            <div class="productos-table">
+                <div class="producto-card">
+                    <img src="img/colores de tela.jpg" alt="">
+                    <h3>Paleta de colores</h3>
+                    <p class="producto-descripcion">Para todos los gustos.</p>
+                    <a href="https://wa.me/583147940912" class="whatsapp-button" target="_blank">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="img/fabrica.jpg" alt="">
+                    <h3>A mayor y detal</h3>
+                    <p class="producto-descripcion">para todo el pais.</p>
+                    <a href="https://wa.me/583147940912" class="whatsapp-button" target="_blank">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="img/fabricante y corte.jpg" alt="">
+                    <h3>Trabajamos para ti</h3>
+                    <p class="producto-descripcion">.</p>
+                    <a href="https://wa.me/583147940912" class="whatsapp-button" target="_blank">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="img/foto2.jpg" alt="">
+                    <h3>La mejor calidad</h3>
+                    <p class="producto-descripcion">.</p>
+                    <a href="https://wa.me/583147940912" class="whatsapp-button" target="_blank">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="img/tipos de tela.jpg" alt="">
+                    <h3>¿Que buscas?</h3>
+                    <p class="producto-descripcion">.</p>
+                    <a href="https://wa.me/583147940912" class="whatsapp-button" target="_blank">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="img/clientes.jpg" alt="">
+                    <h3>Nuestros clientes lo dicen</h3>
+                    <p class="producto-descripcion">los mejores del mercado.</p>
+                    <a href="https://wa.me/583147940912" class="whatsapp-button" target="_blank">Comprar por WhatsApp</a>
+                </div>
+                

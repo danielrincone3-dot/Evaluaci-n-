@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Comodidad a tu Alcance</title>
+    <style>
+        :root {
+            --color-principal: #6a1b9a; /* Púrpura */
+            --color-secundario: #42a5f5; /* Azul claro */
+            --color-terciario: #e0e0e0; /* Gris claro */
+            --fuente-principal: 'Arial', sans-serif;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+
+        .header {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .header .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .header .nav a:hover {
+            color: var(--color-secundario);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1500x800.png?text=Tela+de+algodon') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        .hero .cta-button {
+            background-color: var(--color-secundario);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .hero .cta-button:hover {
+            background-color: #0d47a1;
+            transform: scale(1.05);
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--color-principal);
+        }
+
+        .section-light {
+            background-color: white;
+        }
+
+        .section-dark {
+            background-color: var(--color-terciario);
+        }
+
+        /* Historia de la Empresa */
+        .historia-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .historia-table .historia-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .historia-table .historia-text {
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        /* Productos */
+        .productos-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .producto-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .producto-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .producto-card .producto-descripcion {
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+
+        .producto-card .whatsapp-button {
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .producto-card .whatsapp-button:hover {
+            background-color: #128c7e;
+        }
+
+        /* Galería */
+        .galeria-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .galeria-table img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .galeria-table img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Formulario de Contacto */
+        .formulario-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .formulario-container label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .formulario-container input,
+        .formulario-container textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .formulario-container button {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .formulario-container button:hover {
+            background-color: #4a148c;
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .header .nav {
+                margin-top: 1rem;
+            }
+
+            .header .nav a {
+                margin: 0 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .historia-table,
+            .productos-table,
+            .galeria-table {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="inicio">
+        <div class="logo">Tu Comodidad a tu Alcance</div>
+        <nav class="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#empresa">Empresa</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#galeria">Galería</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Siente la suavidad en cada hilo.</h1>
+            <p>La calidad del algodón que te abraza en cada momento de tu vida.</p>
+            <a href="#productos" class="cta-button">Ver Nuestros Productos</a>
+        </section>
+
+        <section id="empresa" class="section section-light">
+            <h2>Nuestra Historia</h2>
+            <div class="historia-table">
+                <div class="historia-img-container">
+                    <img src="https://via.placeholder.com/500x500.png?text=Equipo+de+la+Empresa" alt="Equipo de la empresa" class="historia-img">
+                </div>
+                <div class="historia-text">
+                    <p>Fundada con la visión de llevar la máxima comodidad a los hogares, "Tu Comodidad a tu Alcance" nació de la pasión por la calidad y el tacto del algodón. Desde nuestros humildes comienzos, hemos crecido, manteniendo siempre nuestro compromiso con la artesanía, la sostenibilidad y la satisfacción de nuestros clientes.</p>
+                    <p>Creemos que la verdadera comodidad no es un lujo, sino una necesidad. Cada uno de nuestros productos es un reflejo de nuestro esfuerzo por ofrecerte lo mejor, con el amor y el cuidado que mereces.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="section section-dark">
+            <h2>Nuestros Productos</h2>
+            <div class="productos-table">
+                <div class="producto-card">
+                    <img src="https://via.placeholder.com/400x300.png?text=Toalla+de+Algodon" alt="Toalla de algodón">
+                    <h3>Juego de Toallas</h3>
+                    <p class="producto-descripcion">Suavidad y absorción inigualable para tu baño diario.</p>
+                    <a href="https://wa.me/numerodetelefono?text=Hola,%20me%20interesa%20el%20juego%20de%20toallas" class="whatsapp-button" target="_blank">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="
